@@ -1,0 +1,17 @@
+name = "Mazya43Analytic"
+version = "0.1.0"
+defaultTargets = ["Mazya43Analytic", "FourierBridge", "EnergyBridge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Mazya43Analytic"
+
+[[lean_lib]]
+name = "FourierBridge"
+
+[[lean_lib]]
+name = "EnergyBridge"
