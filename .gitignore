@@ -4,3 +4,6 @@ __pycache__/
 *.ilean
 *.log
 analytic_4331_verification.txt
+analytic_split/
+analytic_split_verification.txt
+AuditOriginalAnalyticTypes.lean

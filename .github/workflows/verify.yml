@@ -24,11 +24,19 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Compile and audit 46 analytic theorems
         run: python3 -X utf8 check_analytic.py
+      - name: Validate separate theorem proofs and statements
+        run: lake env python3 -X utf8 prepare_analytic_split.py --validate
       - name: Save verification log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mazya43-analytic-verification
-          path: analytic_4331_verification.txt
+          path: |
+            analytic_4331_verification.txt
+            analytic_split_verification.txt
+            analytic_split/plan.json
+            analytic_split/original_types.json
+            analytic_split/split_types.json
+            analytic_split/solution_types.json
           if-no-files-found: warn
           retention-days: 7
