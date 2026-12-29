@@ -293,9 +293,13 @@ theorem transform_component_deriv (r f : ℝ → ℝ) (x rd fd γ : ℝ)
     HasDerivAt (fun y => (r y)^γ * f y)
       ((r x)^γ * (fd + γ*rd*f x/r x)) x := by
   have h := (hr.rpow_const (p := γ) (Or.inl (ne_of_gt hpos))).mul hf
-  convert h using 1
-  rw [Real.rpow_sub hpos, Real.rpow_one]
-  ring
+  have hEq :
+      rd * γ * (r x)^(γ - 1) * f x + (r x)^γ * fd =
+        (r x)^γ * (fd + γ*rd*f x/r x) := by
+    rw [Real.rpow_sub hpos, Real.rpow_one]
+    ring
+  rw [← hEq]
+  exact h
 
 theorem transform_powers (r β : ℝ) (hr : 0 < r) :
     r ^ (-β) * r ^ β = 1 := by

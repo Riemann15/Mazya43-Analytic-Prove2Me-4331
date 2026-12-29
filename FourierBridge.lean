@@ -20,7 +20,7 @@ theorem mode_interval (k : ℤ) :
   by_cases hk : k = 0
   · subst k
     simp [mode, intervalIntegral.integral_const, Algebra.smul_def]
-  · rw [ite_eq_right hk]
+  · rw [if_neg hk]
     unfold mode
     have hc : (k : ℂ) * Complex.I ≠ 0 :=
       mul_ne_zero (by exact_mod_cast hk) Complex.I_ne_zero
